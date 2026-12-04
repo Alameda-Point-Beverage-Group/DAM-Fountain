@@ -46,6 +46,8 @@ src/
     CollectionDetailPage.tsx  collection assets, remove, share whole collection
     SharesPage.tsx          manage share links (copy / open / revoke, view counts)
     MembersPage.tsx         users & roles
+    SalesPage.tsx           Sales → Sales sheets (print-ready PDFs, pick some to email)
+    SalesEmailPage.tsx      Sales → Customer emails (template, customer/prospect, live preview, send/test/copy)
     SharePublicPage.tsx     PUBLIC branded gallery for /s/:token (password + download tracking)
   lib/  auth.ts · api.ts · types.ts
 
@@ -58,6 +60,8 @@ netlify/functions/
   shares.mjs                create/list/patch/revoke (sha256 password, tokens)
   share-resolve.mjs         PUBLIC — resolves a token to its assets, logs view/download
   members.mjs               list/invite/set-role/remove (Supabase admin API)
+  sales-email.ts            Sales: GET ?action=sheets|options|customers|files · POST preview|test|send
+  _sales/                   the email renderer, footer, comms pause, delivery schedule, sheet list, send + log
 
 supabase/migrations/0001_dam_schema.sql   the dam schema (applied live 2026-07-05)
 ```
@@ -77,6 +81,15 @@ supabase/migrations/0001_dam_schema.sql   the dam schema (applied live 2026-07-0
 | `SUPABASE_ANON_KEY` | token validation in `getAuth` |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | client login (build-time) |
 | `ARTCRAFT_API_KEY` (secret) | **Fountain DAM is the one home for ArtCraft** (Sky, 2026-11-19 — it briefly lived in apbg-billing and was moved here). AI Studio's ArtCraft engine (`artcraft.mjs`): Nano Banana Pro / GPT Image / Midjourney / Seedream / FLUX images and Veo / Sora / Kling / Seedance video. Jobs log to `dam.artcraft_jobs` (migration 0005). Health: `artcraft-probe-cron` (daily) → `ops.sync_log` → `ops.fn_artcraft_health()` on the company health board. CLI: `scripts/artcraft.mjs` (key from env). Unset = the engine shows "not connected". |
+
+## Sales (moved from Brix Order, 2026-12-04)
+
+The **Sales** menu holds the sales sheets and the customer email creator. They go hand in hand with the brand library, so they live here, not in the order portal.
+
+- **Sales sheets** (`/sales`): the PDFs in `public/sales-sheets/` (+ `thumbs/`), listed in `netlify/functions/_sales/sales-sheets.ts`. Any signed-in DAM user. After replacing a PDF, update its byte count; `npm run check-sales-sheets` (in the build) fails on a missing file or a wrong size. ⚠ The folder is `sales-sheets`, not `sales`, so it never shadows the `/sales` page.
+- **Customer emails** (`/sales/email`): DAM admin **and** a @brixbev.com / @alamedasoda.com login (`canEmailCustomers`). Reads `orders.*` customers and pricing with the service key, and sends through Resend with the same rules as Brix Order: the comms pause (`orders.company_settings.comms_pause` / `COMMS_PAUSED`), the compliance footer, the office copy from `ops.alert_settings` `customer_email_bcc` (Refractor → Settings → Scheduled Reports), and a row in `orders.comm_log` + `orders.admin_audit_log` (`meta.from = 'fountain-dam'`).
+- Env: `RESEND_API_KEY` (secret), `SALES_EMAIL_FROM` (default `Brix Beverage <orders@alamedapointbg.com>`), `BRIX_ORDER_URL` (default `https://orders.brixbev.com`, for portal links in the email), `DAM_PUBLIC_URL` (default `https://fountain-dam.netlify.app`, for sheet links).
+- Brix Order's `/admin/emails` and `/sales-tools` redirect here. The gateway's **Sales** card links both pages.
 
 ## Deploy / go-live checklist
 
