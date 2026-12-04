@@ -23,6 +23,8 @@ import { ApiDocsPage } from './pages/ApiDocsPage';
 import { AIStudioPage } from './pages/AIStudioPage';
 import { SharePublicPage } from './pages/SharePublicPage';
 import { BrandPortalPage } from './pages/BrandPortalPage';
+import { SalesPage } from './pages/SalesPage';
+import { SalesEmailPage } from './pages/SalesEmailPage';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -46,6 +48,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
                     <Route path="/collections" element={<CollectionsPage />} />
                     <Route path="/collections/:id" element={<CollectionDetailPage />} />
                     <Route path="/guidelines" element={<GuidelinesPage />} />
+                    <Route path="/sales" element={<SalesPage />} />
+                    <Route path="/sales/email" element={<SalesEmailPage />} />
                     <Route path="/shares" element={<SharesPage />} />
                     <Route path="/members" element={<MembersPage />} />
                     <Route path="/maintenance" element={<MaintenancePage />} />

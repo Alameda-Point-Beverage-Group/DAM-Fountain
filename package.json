@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node scripts/check-sales-sheets.mjs && tsc && vite build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check-sales-sheets": "node scripts/check-sales-sheets.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",

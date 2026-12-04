@@ -6,7 +6,7 @@ const FN = '/.netlify/functions';
 const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string) || 'https://gfsdpwiqzshhexkofiif.supabase.co';
 export const brandAssetUrl = (path: string) => `${SUPABASE_URL}/storage/v1/object/public/brand-assets/${path.split('/').map(encodeURIComponent).join('/')}`;
 
-async function call<T>(path: string, init: RequestInit = {}, _retried = false): Promise<T> {
+export async function call<T>(path: string, init: RequestInit = {}, _retried = false): Promise<T> {
   const headers = new Headers(init.headers);
   const t = token();
   if (t) headers.set('Authorization', `Bearer ${t}`);
