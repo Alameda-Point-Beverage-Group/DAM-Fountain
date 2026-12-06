@@ -75,9 +75,9 @@ export const SALES_SHEETS: SalesSheet[] = [
     slug: 'alameda-soda-cans',
     brand: 'alameda',
     title: 'Alameda Soda cans',
-    description: 'The seven 12 oz cans, the four benefits, the Hangar 25 story and the $32 case price.',
+    description: 'The seven 12 oz cans, natural flavors and colors with pure cane sugar, the Hangar 25 story and the $32 case price.',
     pages: 1,
-    bytes: 2254825,
+    bytes: 1612128,
     priced: true,
   },
   {
