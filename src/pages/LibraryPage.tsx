@@ -21,6 +21,7 @@ import { PageHeader } from '../components/PageHeader';
 import { EmptyState, GridSkeleton } from '../components/EmptyState';
 import { BulkActionBar } from '../components/BulkActionBar';
 import { useToast } from '../components/Toast';
+import { publicOrigin } from '../lib/paths';
 
 export function LibraryPage() {
   const toast = useToast();
@@ -188,7 +189,7 @@ export function LibraryPage() {
   async function shareCollection(id: string) {
     try {
       const s = await api.createShare({ kind: 'collection', collectionId: id, allowDownload: true });
-      await navigator.clipboard.writeText(`${location.origin}/s/${s.token}`);
+      await navigator.clipboard.writeText(`${publicOrigin()}/s/${s.token}`);
       toast('Collection share link copied.');
     } catch (e) { toast(e instanceof Error ? e.message : String(e)); }
   }
