@@ -9,6 +9,7 @@ import { api } from '../lib/api';
 import { useBrands } from '../lib/useBrands';
 import { PageHeader } from '../components/PageHeader';
 import { useToast } from '../components/Toast';
+import { publicOrigin } from '../lib/paths';
 
 const EMPTY: BrandGuidelines = { colors: [], fonts: [], sections: [], files: [] };
 const HEX_RE = /#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g;
@@ -124,7 +125,7 @@ export function GuidelinesPage() {
               <Button size="small" color="secondary" startIcon={<PlusCircle size={15} />} onClick={addSisterBrand}>Sister brand</Button>
             </Tooltip>
             <Tooltip title="Copy a public, no-login brand portal link to share with vendors">
-              <Button size="small" startIcon={<LinkIcon size={15} />} onClick={() => { navigator.clipboard?.writeText(`${location.origin}/brand/${brand}`); toast('Brand portal link copied.'); }}>Portal link</Button>
+              <Button size="small" startIcon={<LinkIcon size={15} />} onClick={() => { navigator.clipboard?.writeText(`${publicOrigin()}/brand/${brand}`); toast('Brand portal link copied.'); }}>Portal link</Button>
             </Tooltip>
             <Button variant="contained" startIcon={saving ? <CircularProgress size={16} color="inherit" /> : <Save size={16} />} onClick={() => save()} disabled={saving}>Save</Button>
           </>

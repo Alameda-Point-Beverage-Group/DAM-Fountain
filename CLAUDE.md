@@ -13,7 +13,9 @@
 - **Storage:** public Supabase bucket **`brand-assets`** (shared with the old page; no migration needed)
 - **Metadata:** the **`dam`** Postgres schema (this repo owns it)
 - **Auth:** Supabase Auth, shared SSO via `localStorage.apbg_session` (same as every APBG app)
-- **Intended URL:** `alamedapointbg.com/fountain` (gateway proxy → this Netlify site) + `*.netlify.app` origin
+- **URL:** `alamedapointbg.com/fountain/…` (gateway proxy, 200, prefix stripped → this site) — staff open it there, where the hub's login (`localStorage.apbg_session`) already lives, so there is no second sign-in. `fountain-dam.netlify.app` still serves everything (old bookmarks, deploy previews, and the PUBLIC share / brand / `/i/` / API links, which always use this host — `publicOrigin()`).
+- **Built for `/fountain/`** (`vite.config.ts` `base`). Every asset, public file and function call goes through `/fountain/…` (`src/lib/paths.ts`: `appUrl`, `FUNCTIONS`); `netlify.toml` rewrites `/fountain/*` to the same files on the bare host, and the router's basename is `/fountain` only when the address starts with it. ⚠ Never write a root-absolute path (`'/.netlify/functions'`, `'/fountain-icon.png'`) in `src/` — through the gateway it reaches the gateway, not this site.
+- ⚠ **`apbg_session` is the hub's object.** Read and write it in the hub's format (`token`, `refreshToken`, `expiresAt`, `user`), merge a rotated token back, never replace it. Through the gateway the sign-in page offers only the hub's sign-in; a 403 never signs anyone out (`src/lib/auth.ts`, `src/lib/api.ts`).
 
 ## Roles
 

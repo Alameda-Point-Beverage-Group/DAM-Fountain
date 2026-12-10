@@ -8,6 +8,7 @@ import type { Share } from '../lib/types';
 import { api } from '../lib/api';
 import { PageHeader } from '../components/PageHeader';
 import { useToast } from '../components/Toast';
+import { publicOrigin } from '../lib/paths';
 
 export function SharesPage() {
   const toast = useToast();
@@ -21,7 +22,7 @@ export function SharesPage() {
   }
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const urlFor = (s: Share) => `${location.origin}/s/${s.token}`;
+  const urlFor = (s: Share) => `${publicOrigin()}/s/${s.token}`;
   const label = (s: Share) => s.title || s.collection?.name || s.asset?.title || (s.kind === 'collection' ? 'Collection' : 'Asset');
   async function revoke(s: Share) {
     if (!confirm('Revoke this share link? It will stop working immediately.')) return;

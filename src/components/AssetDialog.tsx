@@ -13,8 +13,9 @@ import { usePreviewBg, previewBgSx, setItemBg, getItemBg, PREVIEW_BGS, PREVIEW_B
 import { pushRecent } from '../lib/recents';
 import { MediaPreview } from './MediaPreview';
 import { useToast } from './Toast';
+import { publicOrigin } from '../lib/paths';
 
-const SHARE_BASE = `${location.origin}/s/`;
+const SHARE_BASE = `${publicOrigin()}/s/`;
 // External links go through the gateway so partners see the branded domain.
 const GATEWAY_BASE = ((import.meta.env.VITE_GATEWAY_BASE as string) || 'https://alamedapointbg.com').replace(/\/+$/, '');
 

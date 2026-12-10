@@ -41,6 +41,61 @@
   status = 200
   force = true
 
+# ── Served under /fountain/ (gateway single sign-on) ──
+# The app is built for /fountain/ (vite.config.ts) so it can be proxied at
+# alamedapointbg.com/fountain/…, where the hub's login already lives. The
+# gateway strips the prefix before forwarding; these rules do the same on this
+# bare host, so /fountain/<anything> reaches the same file or function either
+# way. Each kind is listed because a rewrite target that is not a file 404s
+# instead of falling through to the SPA. Keep them above the SPA fallback.
+[[redirects]]
+  from = "/fountain/.netlify/functions/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/fountain/assets/*"
+  to = "/assets/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/fountain/sales-sheets/*"
+  to = "/sales-sheets/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/fountain/fountain-icon.png"
+  to = "/fountain-icon.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/fountain/fountain-icon-light.png"
+  to = "/fountain-icon-light.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/fountain/i/*"
+  to = "/.netlify/functions/img-deliver/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/fountain"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/fountain/*"
+  to = "/index.html"
+  status = 200
+  force = true
+
 # SPA fallback — all non-asset, non-function routes serve index.html so the
 # client router (incl. /s/:token public share pages) works on hard refresh.
 [[redirects]]

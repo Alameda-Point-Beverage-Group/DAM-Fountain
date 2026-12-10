@@ -10,6 +10,7 @@ import { AssetDialog } from '../components/AssetDialog';
 import { BulkActionBar } from '../components/BulkActionBar';
 import { FolderCard } from '../components/FolderCard';
 import { useToast } from '../components/Toast';
+import { publicOrigin } from '../lib/paths';
 
 export function CollectionDetailPage() {
   const { id = '' } = useParams();
@@ -68,7 +69,7 @@ export function CollectionDetailPage() {
   }
 
   async function shareCollection() {
-    try { const s = await api.createShare({ kind: 'collection', collectionId: id, allowDownload: true }); setShareUrl(`${location.origin}/s/${s.token}`); toast('Share link created.'); }
+    try { const s = await api.createShare({ kind: 'collection', collectionId: id, allowDownload: true }); setShareUrl(`${publicOrigin()}/s/${s.token}`); toast('Share link created.'); }
     catch (e) { toast(e instanceof Error ? e.message : String(e)); }
   }
   async function removeSelected() {

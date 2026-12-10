@@ -1,8 +1,9 @@
 import JSZip from 'jszip';
 import { token, refreshSession, logout } from './auth';
 import type { Asset, AssetVersion, BrandGuidelines, BrandInfo, Collection, GuidelineFile, Member, Share, Tag, TypeInfo, AssetType, Brand } from './types';
+import { FUNCTIONS } from './paths';
 
-const FN = '/.netlify/functions';
+const FN = FUNCTIONS;
 const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string) || 'https://gfsdpwiqzshhexkofiif.supabase.co';
 export const brandAssetUrl = (path: string) => `${SUPABASE_URL}/storage/v1/object/public/brand-assets/${path.split('/').map(encodeURIComponent).join('/')}`;
 
@@ -16,8 +17,13 @@ export async function call<T>(path: string, init: RequestInit = {}, _retried = f
   if ((res.status === 401 || res.status === 403) && !_retried) {
     const refreshed = await refreshSession();
     if (refreshed) return call<T>(path, init, true);
-    logout();
-    if (typeof location !== 'undefined') location.reload();
+    // Only a 401 means the login itself is gone. A 403 is "not allowed to do
+    // this" — and through the gateway this is the hub's session, so clearing it
+    // there would sign the person out of every APBG app over one refused call.
+    if (res.status === 401) {
+      logout();
+      if (typeof location !== 'undefined') location.reload();
+    }
   }
   const text = await res.text();
   let data: unknown = null;

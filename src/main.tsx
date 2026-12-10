@@ -25,12 +25,13 @@ import { SharePublicPage } from './pages/SharePublicPage';
 import { BrandPortalPage } from './pages/BrandPortalPage';
 import { SalesPage } from './pages/SalesPage';
 import { SalesEmailPage } from './pages/SalesEmailPage';
+import { routerBasename } from './lib/paths';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <BrowserRouter>
+      <BrowserRouter basename={routerBasename()}>
         <Routes>
           {/* Public share pages — no auth. */}
           <Route path="/s/:token" element={<SharePublicPage />} />

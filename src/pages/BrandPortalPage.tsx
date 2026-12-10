@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Box, Button, Chip, CircularProgress, Container, Divider, Paper, Stack, Typography } from '@mui/material';
 import { Copy, Download, Type as TypeIcon } from 'lucide-react';
+import { FUNCTIONS } from '../lib/paths';
 
 interface Portal {
   brand: string; label: string;
@@ -9,7 +10,7 @@ interface Portal {
   logos: { id: string; title: string | null; filename: string | null; url: string; isImage: boolean }[];
 }
 
-const FN = '/.netlify/functions';
+const FN = FUNCTIONS;
 
 export function BrandPortalPage() {
   const { brand = '' } = useParams();

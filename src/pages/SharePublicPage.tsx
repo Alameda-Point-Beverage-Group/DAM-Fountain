@@ -5,11 +5,12 @@ import {
 } from '@mui/material';
 import { Download } from 'lucide-react';
 import { MediaPreview } from '../components/MediaPreview';
+import { FUNCTIONS, appUrl } from '../lib/paths';
 
 interface ShareAsset { id: string; title: string | null; filename: string | null; type: string; url: string; thumbnailUrl: string | null }
 interface ShareMeta { title: string; kind: string; allow_download: boolean }
 
-const FN = '/.netlify/functions/share-resolve';
+const FN = `${FUNCTIONS}/share-resolve`;
 
 export function SharePublicPage() {
   const { token = '' } = useParams();
@@ -47,7 +48,7 @@ export function SharePublicPage() {
       <Box sx={{ borderBottom: '1px solid', borderColor: 'divider', py: 2 }}>
         <Container maxWidth="lg">
           <Stack direction="row" spacing={1.5} alignItems="center">
-            <Box component="img" src="/fountain-icon.png" alt="Fountain DAM" sx={{ width: 40, height: 40, borderRadius: 1.5 }} />
+            <Box component="img" src={appUrl('fountain-icon.png')} alt="Fountain DAM" sx={{ width: 40, height: 40, borderRadius: 1.5 }} />
             <Box>
               <Typography variant="subtitle1" lineHeight={1.1}>Fountain DAM</Typography>
               <Typography variant="caption" color="text.secondary">Alameda Soda + Brix Beverage</Typography>
